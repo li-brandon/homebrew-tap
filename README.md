@@ -1,8 +1,12 @@
 # homebrew-tap
 
 ```sh
-brew install --cask li-brandon/tap/block
+brew tap li-brandon/tap
+brew trust --cask li-brandon/tap/block
+brew install --cask block
 ```
+
+Homebrew 7 and later only load casks from other taps after `brew trust`.
 
 | Cask | App |
 | --- | --- |
