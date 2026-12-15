@@ -7,14 +7,16 @@ cask "block" do
   desc "Menu bar app that blocks sites in the browsers you pick"
   homepage "https://github.com/li-brandon/block"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Block.app"
 
   # The app is not notarized, so clear the download flag that would block its first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Block.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Block.app"],
+        writable_paths: ["Block.app"],
+        writable_base:  :appdir
   end
 
   uninstall quit: "dev.block.Block"
